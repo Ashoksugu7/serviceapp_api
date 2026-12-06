@@ -51,7 +51,7 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer pool.Close()
-	for _, name := range []string{"000001_company_master_data.up.sql", "000002_service_transactions.up.sql", "000003_authentication.up.sql", "000004_user_phone.up.sql", "000005_must_change_password.up.sql", "000006_password_reset_tokens.up.sql", "000007_record_history_events.up.sql", "000008_customer_mobile_identity.up.sql", "000009_drop_company_code.up.sql", "000010_product_service_profiles.up.sql", "000011_service_profile_catalog_entry_mode.up.sql", "000012_standby_requires_service_record.up.sql", "000013_service_profile_workflow_rules.up.sql"} {
+	for _, name := range []string{"000001_company_master_data.up.sql", "000002_service_transactions.up.sql", "000003_authentication.up.sql", "000004_user_phone.up.sql", "000005_must_change_password.up.sql", "000006_password_reset_tokens.up.sql", "000007_record_history_events.up.sql", "000008_customer_mobile_identity.up.sql", "000009_drop_company_code.up.sql", "000010_product_service_profiles.up.sql", "000011_service_profile_catalog_entry_mode.up.sql", "000012_standby_requires_service_record.up.sql", "000013_service_profile_workflow_rules.up.sql", "000014_service_profile_templates.up.sql"} {
 		sql, err := os.ReadFile(filepath.Join("..", "migrations", name))
 		if err != nil {
 			t.Fatal(err)
@@ -100,6 +100,12 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 	}
 	if roles := httpJSON(t, handler, http.MethodGet, "/api/v1/companies/"+companyID+"/staff-roles", ownerToken, ""); roles.Code != 200 || !strings.Contains(roles.Body.String(), `"items":[]`) {
 		t.Fatalf("onboarded staff roles %d %s", roles.Code, roles.Body.String())
+	}
+	if roles := httpJSON(t, handler, http.MethodGet, "/api/v1/companies/"+companyID+"/staff-roles", rootToken, ""); roles.Code != 200 {
+		t.Fatalf("super admin cannot read company staff roles: %d %s", roles.Code, roles.Body.String())
+	}
+	if forbidden := httpJSON(t, handler, http.MethodPost, "/api/v1/companies/"+companyID+"/staff-roles", rootToken, `{"name":"Unauthorized role"}`); forbidden.Code != 403 {
+		t.Fatalf("super admin changed company staff roles: %d %s", forbidden.Code, forbidden.Body.String())
 	}
 	if blank := httpJSON(t, handler, http.MethodGet, "/api/v1/companies/"+companyID+"/service-profiles/"+list.Items[0]["id"].(string)+"/form", ownerToken, ""); blank.Code != 200 || !strings.Contains(blank.Body.String(), `"fields":[]`) || !strings.Contains(blank.Body.String(), `"name":"Received from Out-Store"`) {
 		t.Fatalf("blank profile form %d %s", blank.Code, blank.Body.String())
@@ -568,8 +574,8 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 			standbyEvents = append(standbyEvents, entry)
 		}
 	}
-	// Only the first issue was linked to the record; the reissue was not.
-	if len(standbyEvents) != 2 {
+	// Both issues are linked to the service record.
+	if len(standbyEvents) != 4 {
 		t.Fatalf("standby history events %s", standbyHistory.Body.String())
 	}
 	lent, back := standbyEvents[0]["new_value"].(map[string]any), standbyEvents[1]["new_value"].(map[string]any)
@@ -587,7 +593,7 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 	if maintenanceSet.Code != 200 {
 		t.Fatalf("standby maintenance %d %s", maintenanceSet.Code, maintenanceSet.Body.String())
 	}
-	maintenanceIssue := httpJSON(t, handler, http.MethodPost, standbyPath+"/"+maintenanceID+"/issue", ownerToken, `{"customer_id":"`+customerID+`","issued_date":"2026-09-20"}`)
+	maintenanceIssue := httpJSON(t, handler, http.MethodPost, standbyPath+"/"+maintenanceID+"/issue", ownerToken, `{"customer_id":"`+customerID+`","service_request_id":"`+requestID+`","issued_date":"2026-09-20"}`)
 	if maintenanceIssue.Code != 409 {
 		t.Fatalf("maintenance standby issued=%d %s", maintenanceIssue.Code, maintenanceIssue.Body.String())
 	}
@@ -595,13 +601,18 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 	var concurrentItemBody map[string]any
 	_ = json.Unmarshal(concurrentItem.Body.Bytes(), &concurrentItemBody)
 	concurrentItemID := concurrentItemBody["id"].(string)
+	var refillRequestBody map[string]any
+	if err := json.Unmarshal(refillRequest.Body.Bytes(), &refillRequestBody); err != nil {
+		t.Fatal(err)
+	}
+	concurrentRequestID := refillRequestBody["id"].(string)
 	issueCodes := make(chan int, 2)
 	var issueWG sync.WaitGroup
 	for range 2 {
 		issueWG.Add(1)
 		go func() {
 			defer issueWG.Done()
-			response := httpJSON(t, handler, http.MethodPost, standbyPath+"/"+concurrentItemID+"/issue", ownerToken, `{"customer_id":"`+customerID+`","issued_date":"2026-09-27"}`)
+			response := httpJSON(t, handler, http.MethodPost, standbyPath+"/"+concurrentItemID+"/issue", ownerToken, `{"customer_id":"`+customerID+`","service_request_id":"`+concurrentRequestID+`","issued_date":"2026-09-27"}`)
 			issueCodes <- response.Code
 		}()
 	}
@@ -824,7 +835,7 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 	if jobCardShops := names(getPage(cbase+"/out-store-shops?status=ACTIVE&profile_id="+jobCardID, ownerToken), "shop_name"); !slices.Contains(jobCardShops, "Vendor") || !slices.Contains(jobCardShops, "Everywhere Repairs") || slices.Contains(jobCardShops, "Toner Lab") {
 		t.Fatalf("shops for Job Card %v", jobCardShops)
 	}
-	if products := getPage(cbase+"/products?profile_id="+refillID, ownerToken); !slices.Contains(names(products, "name"), "Laptop") {
+	if products := getPage(cbase+"/products?profile_id="+refillID, ownerToken); !slices.Contains(names(products, "name"), "Laptop Renamed") {
 		t.Fatalf("Refill products exclude multi-profile Laptop %v", names(products, "name"))
 	}
 	fields := getPage(cbase+"/service-profiles/"+jobCardID+"/fields?enabled=true&page_size=5", ownerToken)
@@ -879,6 +890,27 @@ func TestManagementHTTPWorkflow(t *testing.T) {
 	inactiveUser := httpJSON(t, handler, http.MethodGet, "/api/v1/companies/"+companyID+"/products", operatorToken, "")
 	if inactiveUser.Code != 401 {
 		t.Fatalf("inactive USER access=%d %s", inactiveUser.Code, inactiveUser.Body.String())
+	}
+	templatePath := "/api/v1/service-profile-templates"
+	if denied := httpJSON(t, handler, http.MethodGet, templatePath, ownerToken, ""); denied.Code != 403 {
+		t.Fatalf("company admin template access=%d", denied.Code)
+	}
+	createdTemplate := httpJSON(t, handler, http.MethodPost, templatePath, rootToken, `{"name":"Installation","description":"","service_type":"Installation","suggested_prefix":"IN","is_active":true,"definition":{"fields":[],"statuses":[{"name":"Received","initial":true,"closed":false,"staff_role":""},{"name":"Complete","initial":false,"closed":true,"staff_role":""}],"catalog_entry_mode":"MASTERS_ONLY"}}`)
+	if createdTemplate.Code != 201 {
+		t.Fatalf("create template=%d %s", createdTemplate.Code, createdTemplate.Body.String())
+	}
+	var template map[string]any
+	if err := json.Unmarshal(createdTemplate.Body.Bytes(), &template); err != nil {
+		t.Fatal(err)
+	}
+	assignPath := templatePath + "/" + template["id"].(string) + "/assign"
+	body := `{"company_id":"` + companyID + `","name":"Installation","prefix":"IN","role_mappings":{}}`
+	if denied := httpJSON(t, handler, http.MethodPost, assignPath, ownerToken, body); denied.Code != 403 {
+		t.Fatalf("company admin assigned template=%d", denied.Code)
+	}
+	assigned := httpJSON(t, handler, http.MethodPost, assignPath, rootToken, body)
+	if assigned.Code != 201 || !strings.Contains(assigned.Body.String(), `"source_template_version":1`) {
+		t.Fatalf("assign template=%d %s", assigned.Code, assigned.Body.String())
 	}
 }
 

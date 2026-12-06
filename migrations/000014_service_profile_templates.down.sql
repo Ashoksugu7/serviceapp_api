@@ -1,0 +1,3 @@
+ALTER TABLE service_profiles DROP CONSTRAINT service_profiles_source_template_pair;
+ALTER TABLE service_profiles DROP COLUMN source_template_version, DROP COLUMN source_template_id;
+DROP TABLE service_profile_templates;

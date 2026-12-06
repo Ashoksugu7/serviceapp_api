@@ -16,6 +16,9 @@ import (
 )
 
 func registerManagementRoutes(m *http.ServeMux, auth *service.AuthService, store *repository.CatalogStore, accounts AccountMail, logger *slog.Logger) {
+	m.HandleFunc("/service-profile-templates", authenticated(auth, logger, profileTemplatesHandler(store, logger)))
+	m.HandleFunc("/service-profile-templates/{templateId}", authenticated(auth, logger, profileTemplateHandler(store, logger)))
+	m.HandleFunc("/service-profile-templates/{templateId}/assign", authenticated(auth, logger, profileTemplateAssignHandler(store, logger)))
 	m.HandleFunc("/dashboard", authenticated(auth, logger, dashboardHandler(store, logger)))
 	m.HandleFunc("/companies", authenticated(auth, logger, companiesHandler(auth, store, accounts, logger)))
 	m.HandleFunc("/companies/{companyId}/users/{id}/reset-password", authenticated(auth, logger, resetPasswordHandler(auth, store, accounts, logger)))
@@ -47,6 +50,97 @@ func registerManagementRoutes(m *http.ServeMux, auth *service.AuthService, store
 	m.HandleFunc("/companies/{companyId}/standby-items/{id}/return", authenticated(auth, logger, standbyReturnHandler(auth, store, logger)))
 	m.HandleFunc("/companies/{companyId}/standby-items/{id}/issues", authenticated(auth, logger, standbyIssueListHandler(auth, store, logger)))
 	m.HandleFunc("/companies/{companyId}/standby-issues", authenticated(auth, logger, standbyIssueHistoryHandler(auth, store, logger)))
+}
+
+func profileTemplateAssignHandler(store *repository.CatalogStore, logger *slog.Logger) principalHandler {
+	return func(w http.ResponseWriter, r *http.Request, p service.Principal) {
+		if p.Identity.User.Role != "SUPER_ADMIN" {
+			writeAuthError(w, service.ErrForbidden, 0, logger)
+			return
+		}
+		if r.Method != http.MethodPost {
+			methodError(w, "POST")
+			return
+		}
+		var body struct {
+			CompanyID    string            `json:"company_id"`
+			Name         string            `json:"name"`
+			Prefix       string            `json:"prefix"`
+			RoleMappings map[string]string `json:"role_mappings"`
+		}
+		if !decodeJSON(w, r, &body) {
+			return
+		}
+		item, err := store.AssignProfileTemplate(r.Context(), r.PathValue("templateId"), body.CompanyID, body.Name, body.Prefix, body.RoleMappings)
+		if err != nil {
+			writeManagementError(w, err, logger)
+			return
+		}
+		writeJSON(w, http.StatusCreated, item)
+	}
+}
+
+func profileTemplatesHandler(store *repository.CatalogStore, logger *slog.Logger) principalHandler {
+	return func(w http.ResponseWriter, r *http.Request, p service.Principal) {
+		if p.Identity.User.Role != "SUPER_ADMIN" {
+			writeAuthError(w, service.ErrForbidden, 0, logger)
+			return
+		}
+		switch r.Method {
+		case http.MethodGet:
+			items, err := store.ListProfileTemplates(r.Context())
+			if err != nil {
+				writeManagementError(w, err, logger)
+				return
+			}
+			writeList(w, items)
+		case http.MethodPost:
+			var body repository.ProfileTemplate
+			if !decodeJSON(w, r, &body) {
+				return
+			}
+			item, err := store.SaveProfileTemplate(r.Context(), "", body)
+			if err != nil {
+				writeManagementError(w, err, logger)
+				return
+			}
+			writeJSON(w, http.StatusCreated, item)
+		default:
+			methodError(w, "GET, POST")
+		}
+	}
+}
+
+func profileTemplateHandler(store *repository.CatalogStore, logger *slog.Logger) principalHandler {
+	return func(w http.ResponseWriter, r *http.Request, p service.Principal) {
+		if p.Identity.User.Role != "SUPER_ADMIN" {
+			writeAuthError(w, service.ErrForbidden, 0, logger)
+			return
+		}
+		id := r.PathValue("templateId")
+		switch r.Method {
+		case http.MethodGet:
+			item, err := store.GetProfileTemplate(r.Context(), id)
+			if err != nil {
+				writeManagementError(w, err, logger)
+				return
+			}
+			writeJSON(w, http.StatusOK, item)
+		case http.MethodPut:
+			var body repository.ProfileTemplate
+			if !decodeJSON(w, r, &body) {
+				return
+			}
+			item, err := store.SaveProfileTemplate(r.Context(), id, body)
+			if err != nil {
+				writeManagementError(w, err, logger)
+				return
+			}
+			writeJSON(w, http.StatusOK, item)
+		default:
+			methodError(w, "GET, PUT")
+		}
+	}
 }
 
 // serviceRecordOptionsHandler exposes only the active profile identity needed
@@ -1123,6 +1217,9 @@ func roles(resource string) ([]string, []string) {
 	}
 	if resource == "service-profiles" {
 		return []string{"SUPER_ADMIN", "ADMIN"}, []string{"SUPER_ADMIN", "ADMIN"}
+	}
+	if resource == "staff-roles" {
+		return []string{"SUPER_ADMIN", "ADMIN", "USER"}, []string{"ADMIN"}
 	}
 	return []string{"ADMIN", "USER"}, []string{"ADMIN"}
 }

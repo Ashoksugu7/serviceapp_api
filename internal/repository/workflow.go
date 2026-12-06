@@ -2,15 +2,13 @@ package repository
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 
 	"github.com/jackc/pgx/v5"
 	"serviceops360/api/internal/service"
 )
 
-// WorkflowRule ties an automatically-applied status to a staff role and,
-// optionally, to one value from the profile form.
+// WorkflowRule ties an automatically-applied status to a staff role.
 type WorkflowRule struct {
 	StatusID, StaffRoleID, ConditionFieldKey string
 	ConditionValue                           any
@@ -38,12 +36,6 @@ func (s *CatalogStore) SetWorkflowRule(ctx context.Context, companyID, profileID
 	if rule.StaffRoleID == "" {
 		return nil, service.FieldErrors{"staff_role_id": "is required"}
 	}
-	if (rule.ConditionFieldKey == "") != (rule.ConditionValue == nil) {
-		return nil, service.FieldErrors{"condition_field_key": "choose both a field and a value, or neither"}
-	}
-	if rule.Priority < 0 {
-		return nil, service.FieldErrors{"priority": "must be zero or greater"}
-	}
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return nil, err
@@ -62,19 +54,7 @@ func (s *CatalogStore) SetWorkflowRule(ctx context.Context, companyID, profileID
 	if !ok {
 		return nil, service.FieldErrors{"staff_role_id": "must be a role in this company"}
 	}
-	if rule.ConditionFieldKey != "" {
-		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM service_profile_fields WHERE company_id=$1 AND profile_id=$2 AND field_key=$3 AND enabled AND field_type<>'staff_role')`, companyID, profileID, rule.ConditionFieldKey).Scan(&ok); err != nil {
-			return nil, err
-		}
-		if !ok {
-			return nil, service.FieldErrors{"condition_field_key": "must be an active non-staff field in this profile"}
-		}
-	}
-	conditionJSON, err := json.Marshal(rule.ConditionValue)
-	if err != nil {
-		return nil, service.FieldErrors{"condition_value": "must be a JSON value"}
-	}
-	if _, err := tx.Exec(ctx, `INSERT INTO service_profile_workflow_rules(company_id,profile_id,status_id,staff_role_id,condition_field_key,condition_value,priority) VALUES($1,$2,$3,$4,NULLIF($5,''),CASE WHEN $5='' THEN NULL ELSE $6::jsonb END,$7) ON CONFLICT(company_id,profile_id,status_id) DO UPDATE SET staff_role_id=EXCLUDED.staff_role_id,condition_field_key=EXCLUDED.condition_field_key,condition_value=EXCLUDED.condition_value,priority=EXCLUDED.priority,updated_at=now()`, companyID, profileID, statusID, rule.StaffRoleID, rule.ConditionFieldKey, conditionJSON, rule.Priority); err != nil {
+	if _, err := tx.Exec(ctx, `INSERT INTO service_profile_workflow_rules(company_id,profile_id,status_id,staff_role_id) VALUES($1,$2,$3,$4) ON CONFLICT(company_id,profile_id,status_id) DO UPDATE SET staff_role_id=EXCLUDED.staff_role_id,updated_at=now()`, companyID, profileID, statusID, rule.StaffRoleID); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(ctx); err != nil {
@@ -103,9 +83,7 @@ func (s *CatalogStore) DeleteWorkflowRule(ctx context.Context, companyID, profil
 	return nil
 }
 
-// workflowStatus resolves the highest-priority matching rule. A rule applies
-// when a staff member is selected for its role and its optional field value is
-// exactly equal to the configured value.
+// workflowStatus resolves the first matching status in profile status order.
 func workflowStatus(ctx context.Context, tx pgx.Tx, companyID, profileID string, formData map[string]any) (string, error) {
 	roles := map[string]bool{}
 	type selectedRole struct{ staffID, roleID string }
@@ -138,29 +116,18 @@ func workflowStatus(ctx context.Context, tx pgx.Tx, companyID, profileID string,
 			roles[selection.roleID] = true
 		}
 	}
-	rows, err := tx.Query(ctx, `SELECT w.status_id::text,w.staff_role_id::text,w.condition_field_key,w.condition_value FROM service_profile_workflow_rules w JOIN service_profile_statuses st ON st.company_id=w.company_id AND st.id=w.status_id AND st.enabled WHERE w.company_id=$1 AND w.profile_id=$2 ORDER BY w.priority,w.id`, companyID, profileID)
+	rows, err := tx.Query(ctx, `SELECT w.status_id::text,w.staff_role_id::text FROM service_profile_workflow_rules w JOIN service_profile_statuses st ON st.company_id=w.company_id AND st.id=w.status_id AND st.enabled WHERE w.company_id=$1 AND w.profile_id=$2 ORDER BY st.sort_order,st.id`, companyID, profileID)
 	if err != nil {
 		return "", err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var statusID, roleID string
-		var conditionKey *string
-		var conditionRaw []byte
-		if err := rows.Scan(&statusID, &roleID, &conditionKey, &conditionRaw); err != nil {
+		if err := rows.Scan(&statusID, &roleID); err != nil {
 			return "", err
 		}
 		if !roles[roleID] {
 			continue
-		}
-		if conditionKey != nil {
-			var expected any
-			if err := json.Unmarshal(conditionRaw, &expected); err != nil {
-				return "", err
-			}
-			if actual, ok := formData[*conditionKey]; !ok || !jsonEqual(actual, expected) {
-				continue
-			}
 		}
 		return statusID, nil
 	}
@@ -180,5 +147,5 @@ func workflowRuleMatchesStatus(ctx context.Context, tx pgx.Tx, companyID, profil
 }
 
 func workflowRuleError(statusID string) error {
-	return service.InvalidState(fmt.Sprintf("The staff-role and condition requirements for this workflow status are not met (%s).", statusID))
+	return service.InvalidState(fmt.Sprintf("The required staff role for this workflow status is not selected (%s).", statusID))
 }

@@ -700,3 +700,164 @@ exit status 1
 {"time":"2026-11-25T19:21:24.411373+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":650917}
 {"time":"2026-11-25T19:21:24.503824+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/4d518b24-6298-4bf3-a334-31d4105a7d32/service-requests","status":200,"duration":11701583}
 {"time":"2026-11-25T19:21:25.865909+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":574916}
+[2026-12-06 20:35:45] Starting ServiceOps360 API
+{"time":"2026-12-06T20:35:46.366658+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T20:35:46.368102+05:30","level":"INFO","msg":"API started","address":"127.0.0.1:8080"}
+{"time":"2026-12-06T20:36:04.273463+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/login","status":200,"duration":83277625}
+{"time":"2026-12-06T20:36:04.347336+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2720208}
+{"time":"2026-12-06T20:36:04.381217+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":3258083}
+{"time":"2026-12-06T20:36:06.074893+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1145458}
+{"time":"2026-12-06T20:36:06.735068+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":4256667}
+{"time":"2026-12-06T20:36:14.589463+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1295833}
+{"time":"2026-12-06T20:36:14.638389+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9","status":200,"duration":1545333}
+{"time":"2026-12-06T20:36:14.65904+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/users","status":200,"duration":4727375}
+{"time":"2026-12-06T20:36:21.741737+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1778333}
+{"time":"2026-12-06T20:36:21.823973+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":5346333}
+{"time":"2026-12-06T20:36:21.846629+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":7474208}
+{"time":"2026-12-06T20:36:21.893156+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":51757584}
+{"time":"2026-12-06T20:36:25.744636+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2485959}
+{"time":"2026-12-06T20:36:25.748197+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/workflow-rules","status":200,"duration":4332792}
+{"time":"2026-12-06T20:37:58.37912+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2645792}
+{"time":"2026-12-06T20:38:41.873746+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":2749667}
+{"time":"2026-12-06T20:38:41.87389+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":2772208}
+{"time":"2026-12-06T20:38:44.446789+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1418000}
+{"time":"2026-12-06T20:38:44.453005+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":642750}
+{"time":"2026-12-06T20:38:45.495727+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":971875}
+{"time":"2026-12-06T20:38:45.538416+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":1196542}
+{"time":"2026-12-06T20:40:01.570865+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":847208}
+{"time":"2026-12-06T20:40:01.575928+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":602458}
+{"time":"2026-12-06T20:40:02.43391+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":5219708}
+{"time":"2026-12-06T20:40:02.477424+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":2003625}
+{"time":"2026-12-06T20:40:10.674471+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/logout","status":204,"duration":3955167}
+{"time":"2026-12-06T20:40:13.79095+05:30","level":"WARN","msg":"HTTP request failed","method":"POST","path":"/api/v1/auth/login","status":401,"duration":37076208,"error_code":"AUTHENTICATION_FAILED","error_message":"Invalid email, mobile number or password"}
+{"time":"2026-12-06T20:40:18.996056+05:30","level":"WARN","msg":"HTTP request failed","method":"POST","path":"/api/v1/auth/login","status":401,"duration":33571959,"error_code":"AUTHENTICATION_FAILED","error_message":"Invalid email, mobile number or password"}
+{"time":"2026-12-06T20:40:23.264475+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/login","status":200,"duration":44882792}
+{"time":"2026-12-06T20:40:23.330691+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":711417}
+{"time":"2026-12-06T20:40:23.350069+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":15500083}
+{"time":"2026-12-06T20:40:26.235806+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1880042}
+{"time":"2026-12-06T20:40:26.300763+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":1524166}
+{"time":"2026-12-06T20:40:26.321286+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":2660167}
+{"time":"2026-12-06T20:40:26.322869+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":4096500}
+{"time":"2026-12-06T20:40:35.055163+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1085625}
+{"time":"2026-12-06T20:40:35.13176+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/products","status":200,"duration":12800166}
+{"time":"2026-12-06T20:40:35.132262+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/charges","status":200,"duration":9178875}
+{"time":"2026-12-06T20:40:35.1437+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/out-store-shops","status":200,"duration":17775000}
+{"time":"2026-12-06T20:40:35.146406+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/staff","status":200,"duration":21017333}
+{"time":"2026-12-06T20:40:38.180568+05:30","level":"INFO","msg":"API shutting down"}
+[2026-12-06 20:40:42] Starting ServiceOps360 API
+{"time":"2026-12-06T20:40:43.270802+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T20:40:43.27227+05:30","level":"INFO","msg":"API started","address":"127.0.0.1:8080"}
+{"time":"2026-12-06T20:41:01.008626+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":8151833}
+{"time":"2026-12-06T20:41:01.052569+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":16732917}
+{"time":"2026-12-06T20:41:01.922162+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/out-store-entries","status":200,"duration":25833500}
+{"time":"2026-12-06T20:41:01.929299+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/out-store-shops","status":200,"duration":32490625}
+{"time":"2026-12-06T20:41:03.697884+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1358958}
+{"time":"2026-12-06T20:41:03.748583+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":2513000}
+{"time":"2026-12-06T20:41:03.773172+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":7204792}
+{"time":"2026-12-06T20:41:03.774033+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":6718875}
+{"time":"2026-12-06T20:41:04.922337+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2990292}
+{"time":"2026-12-06T20:41:06.921166+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/workflow-rules","status":200,"duration":2639208}
+{"time":"2026-12-06T20:41:26.39553+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":627958}
+{"time":"2026-12-06T20:41:26.487996+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-requests","status":200,"duration":16431417}
+{"time":"2026-12-06T20:41:29.113448+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":5585750}
+{"time":"2026-12-06T20:41:30.14681+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":616250}
+{"time":"2026-12-06T20:41:30.217367+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/products","status":200,"duration":5572583}
+{"time":"2026-12-06T20:41:30.231939+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/staff","status":200,"duration":3994834}
+{"time":"2026-12-06T20:41:30.232176+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/charges","status":200,"duration":3952875}
+{"time":"2026-12-06T20:41:30.237224+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/out-store-shops","status":200,"duration":2315667}
+{"time":"2026-12-06T20:41:58.988793+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1321959}
+{"time":"2026-12-06T20:41:59.073002+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":2151709}
+{"time":"2026-12-06T20:41:59.0747+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":1280625}
+{"time":"2026-12-06T20:41:59.077183+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":1137542}
+{"time":"2026-12-06T20:42:23.244328+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2591209}
+{"time":"2026-12-06T20:42:26.20385+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":801250}
+{"time":"2026-12-06T20:42:26.230064+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":4265292}
+{"time":"2026-12-06T20:42:26.584953+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":1402167}
+{"time":"2026-12-06T20:42:26.606542+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":1986291}
+{"time":"2026-12-06T20:42:26.608803+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":4194334}
+{"time":"2026-12-06T20:42:27.922802+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2378333}
+{"time":"2026-12-06T20:42:51.296332+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/logout","status":204,"duration":1789125}
+{"time":"2026-12-06T20:42:57.817904+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/login","status":200,"duration":34003292}
+{"time":"2026-12-06T20:42:57.874689+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1089333}
+{"time":"2026-12-06T20:42:57.918959+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":3068500}
+{"time":"2026-12-06T20:42:59.437286+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":669709}
+{"time":"2026-12-06T20:42:59.486518+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":1606250}
+{"time":"2026-12-06T20:43:01.217156+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2391625}
+{"time":"2026-12-06T20:43:01.224448+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":831791}
+{"time":"2026-12-06T20:43:01.567072+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":419750}
+{"time":"2026-12-06T20:43:03.88769+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":822958}
+{"time":"2026-12-06T20:43:03.933646+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9","status":200,"duration":1013791}
+{"time":"2026-12-06T20:43:03.951672+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/users","status":200,"duration":1524500}
+{"time":"2026-12-06T20:43:09.688754+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":625958}
+{"time":"2026-12-06T20:43:09.738806+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":1320541}
+{"time":"2026-12-06T20:43:09.78927+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":1335625}
+{"time":"2026-12-06T20:43:09.793665+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":2198167}
+{"time":"2026-12-06T20:43:13.739489+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":550792}
+{"time":"2026-12-06T20:52:49.831972+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":996959}
+{"time":"2026-12-06T20:52:50.78307+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9","status":200,"duration":1039083}
+{"time":"2026-12-06T20:52:50.800285+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/users","status":200,"duration":885792}
+[2026-12-06 20:53:44] Starting ServiceOps360 API
+{"time":"2026-12-06T20:53:46.685706+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T20:53:46.687273+05:30","level":"ERROR","msg":"API stopped","error":"listen tcp 127.0.0.1:8080: bind: address already in use"}
+exit status 1
+{"time":"2026-12-06T21:02:17.464612+05:30","level":"INFO","msg":"API shutting down"}
+[2026-12-06 21:02:20] Starting ServiceOps360 API
+{"time":"2026-12-06T21:02:21.938812+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T21:02:21.939919+05:30","level":"INFO","msg":"API started","address":"127.0.0.1:8080"}
+{"time":"2026-12-06T21:02:27.567511+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/health/ready","status":200,"duration":357500}
+{"time":"2026-12-06T21:06:18.576263+05:30","level":"INFO","msg":"API shutting down"}
+[2026-12-06 21:06:22] Starting ServiceOps360 API
+{"time":"2026-12-06T21:06:23.780084+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T21:06:23.781262+05:30","level":"INFO","msg":"API started","address":"127.0.0.1:8080"}
+{"time":"2026-12-06T21:10:02.014828+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":4710792}
+{"time":"2026-12-06T21:10:02.102936+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/service-profile-templates","status":200,"duration":2650959}
+{"time":"2026-12-06T21:10:03.414413+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2803667}
+{"time":"2026-12-06T21:10:03.45822+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":1929625}
+{"time":"2026-12-06T21:10:03.802208+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":853916}
+{"time":"2026-12-06T21:10:17.839971+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2808375}
+{"time":"2026-12-06T21:10:17.852217+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":1417375}
+{"time":"2026-12-06T21:10:18.523616+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":786042}
+{"time":"2026-12-06T21:10:19.010125+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":393834}
+{"time":"2026-12-06T21:10:19.768022+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":478167}
+{"time":"2026-12-06T21:10:19.774584+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":1505792}
+{"time":"2026-12-06T21:20:49.677797+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/login","status":200,"duration":37597292}
+{"time":"2026-12-06T21:20:49.710051+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":718000}
+{"time":"2026-12-06T21:20:50.209618+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":1120292}
+{"time":"2026-12-06T21:20:51.553894+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1177000}
+{"time":"2026-12-06T21:20:51.60019+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/service-profile-templates","status":200,"duration":574208}
+{"time":"2026-12-06T21:24:49.561344+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":12705500}
+{"time":"2026-12-06T21:24:49.607493+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":1650500}
+{"time":"2026-12-06T21:24:50.800445+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":834792}
+{"time":"2026-12-06T21:24:50.806001+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/dashboard","status":200,"duration":812541}
+{"time":"2026-12-06T21:24:52.271313+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":608708}
+{"time":"2026-12-06T21:24:52.776113+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":669875}
+{"time":"2026-12-06T21:24:52.814073+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/service-profile-templates","status":200,"duration":734417}
+{"time":"2026-12-06T21:24:54.645991+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":613000}
+{"time":"2026-12-06T21:24:54.942628+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":404584}
+{"time":"2026-12-06T21:24:57.622071+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1282417}
+{"time":"2026-12-06T21:24:57.909241+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2115500}
+{"time":"2026-12-06T21:24:58.463609+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":718208}
+{"time":"2026-12-06T21:24:58.643593+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":669500}
+{"time":"2026-12-06T21:24:59.46144+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1718584}
+{"time":"2026-12-06T21:25:00.124192+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":637500}
+{"time":"2026-12-06T21:32:48.673599+05:30","level":"INFO","msg":"API shutting down"}
+[2026-12-06 21:32:53] Starting ServiceOps360 API
+{"time":"2026-12-06T21:32:53.994523+05:30","level":"INFO","msg":"email delivery","mode":"log","app_base_url":"http://localhost:3000"}
+{"time":"2026-12-06T21:32:53.995775+05:30","level":"INFO","msg":"API started","address":"127.0.0.1:8080"}
+{"time":"2026-12-06T21:33:02.116222+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/health/ready","status":200,"duration":406084}
+{"time":"2026-12-06T21:57:49.412956+05:30","level":"INFO","msg":"HTTP request completed","method":"POST","path":"/api/v1/auth/login","status":200,"duration":55811625}
+{"time":"2026-12-06T21:57:49.457747+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":3831375}
+{"time":"2026-12-06T21:57:49.957001+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies","status":200,"duration":3164209}
+{"time":"2026-12-06T21:57:59.570902+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2234500}
+{"time":"2026-12-06T21:57:59.634419+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/service-profile-templates","status":200,"duration":2022208}
+{"time":"2026-12-06T21:58:00.657694+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":1076208}
+{"time":"2026-12-06T21:58:02.750691+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":2533750}
+{"time":"2026-12-06T21:58:02.804757+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9","status":200,"duration":7308666}
+{"time":"2026-12-06T21:58:02.825382+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/users","status":200,"duration":3028542}
+{"time":"2026-12-06T21:58:06.178358+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/auth/me","status":200,"duration":4369333}
+{"time":"2026-12-06T21:58:06.227262+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/staff-roles","status":200,"duration":2275500}
+{"time":"2026-12-06T21:58:06.23173+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles","status":200,"duration":2401958}
+{"time":"2026-12-06T21:58:06.24854+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/fields","status":200,"duration":2673541}
+{"time":"2026-12-06T21:58:06.255543+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/form","status":200,"duration":3743125}
+{"time":"2026-12-06T21:58:12.632794+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/statuses","status":200,"duration":2576583}
+{"time":"2026-12-06T21:58:14.579524+05:30","level":"INFO","msg":"HTTP request completed","method":"GET","path":"/api/v1/companies/f396de2e-24f8-4164-bb4d-0e3e3224dda9/service-profiles/69f2fa23-78d5-4050-85f7-d5493e62076f/workflow-rules","status":200,"duration":6051792}
